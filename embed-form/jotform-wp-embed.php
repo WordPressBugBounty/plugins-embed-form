@@ -1,10 +1,10 @@
 <?php
 /**
- * Plugin Name:       Online Form Builder by Jotform
+ * Plugin Name:       Online Form Builder - Survey, Payment and Contact Forms
  * Description:       Create and embed secure online forms in WordPress using Jotform’s drag-and-drop builder, with PCI and HIPAA compliance and full data-security support.
  * Requires at least: 5.3
  * Requires PHP:      7.4
- * Version:           1.4.2
+ * Version:           1.4.3
  * Author:            Jotform
  * Author URI:        https://www.jotform.com
  * License:           GNU General Public License v3
@@ -71,7 +71,7 @@ class JotFormWPEmbed {
     }
 
     public function registerFormPicker($buttons) {
-        wp_enqueue_script('jotform-wp-embed-fp-wrapper', plugins_url('jotform-wp-embed-fp-wrapper.js', __FILE__), [], "1.4.2", true);
+        wp_enqueue_script('jotform-wp-embed-fp-wrapper', plugins_url('jotform-wp-embed-fp-wrapper.js', __FILE__), [], "1.4.3", true);
         array_push($buttons, "|", "JotFormWPEmbed");
         return $buttons;
     }
