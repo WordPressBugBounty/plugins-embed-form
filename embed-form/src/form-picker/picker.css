@@ -1,0 +1,757 @@
+@font-face {
+	font-family: Circular;
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src:
+		url(https://cdn.jotfor.ms/fonts/circular/fonts/Circular-Book.woff2) format("woff2"),
+		url(https://cdn.jotfor.ms/fonts/circular/fonts/Circular-Book.woff) format("woff");
+}
+
+@font-face {
+	font-family: Circular;
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src:
+		url(https://cdn.jotfor.ms/fonts/circular/fonts/Circular-Medium.woff2) format("woff2"),
+		url(https://cdn.jotfor.ms/fonts/circular/fonts/Circular-Medium.woff) format("woff");
+}
+
+.jotform-embed-modal-backdrop {
+	--jotform-embed-font: circular, -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", sans-serif;
+	--jotform-embed-navy: #0a1551;
+	--jotform-embed-border: #c8ceed;
+	--jotform-embed-modal-x: 32px;
+	--jotform-embed-form-row-height: 76px;
+	--jotform-embed-form-list-gap: 16px;
+
+	position: fixed;
+	inset: 0;
+	z-index: 160000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	background: rgba(10, 21, 81, 0.5);
+	font-family: var(--jotform-embed-font);
+}
+
+.jotform-embed-modal {
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	width: min(768px, 100%);
+	max-height: 100%;
+	padding: 24px var(--jotform-embed-modal-x) 16px;
+	border-radius: 8px;
+	background: #fff;
+	box-shadow: 0 2px 4px 0 #252d5b0a, 0 8px 16px 0 #545f6f29;
+	color: var(--jotform-embed-navy);
+}
+
+.jotform-embed-modal__header {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 16px;
+	margin: 0 calc(-1 * var(--jotform-embed-modal-x));
+	padding: 0 var(--jotform-embed-modal-x) 24px;
+	border-bottom: 1px solid var(--jotform-embed-border);
+}
+
+.jotform-embed-modal__icon,
+.jotform-embed-modal__icon svg {
+	display: block;
+	flex: none;
+	width: 40px;
+	height: 40px;
+}
+
+.jotform-embed-modal__heading {
+	flex: 1;
+	min-width: 0;
+}
+
+.jotform-embed-modal .jotform-embed-modal__title {
+	margin: 0;
+	padding: 0;
+	color: var(--jotform-embed-navy);
+	font-family: var(--jotform-embed-font);
+	font-size: 18px;
+	font-weight: 500;
+	line-height: 24px;
+	letter-spacing: -0.014em;
+}
+
+.jotform-embed-modal .jotform-embed-modal__subtitle {
+	margin: 0;
+	color: #6c73a8;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 20px;
+	letter-spacing: -0.006em;
+}
+
+.jotform-embed-modal__close {
+	flex: none;
+	width: 40px;
+	height: 40px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	cursor: pointer;
+}
+
+.jotform-embed-modal__close svg {
+	display: block;
+}
+
+/* Touch screens would keep a hover style on the last tapped control. */
+@media (hover: hover) {
+
+	.jotform-embed-modal__close:hover rect {
+		fill: #c8ceed;
+	}
+}
+
+.jotform-embed-modal__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-height: 0;
+	padding-top: 32px;
+}
+
+.jotform-embed-modal__footer {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin: 32px calc(-1 * var(--jotform-embed-modal-x)) 0;
+	padding: 16px var(--jotform-embed-modal-x) 0;
+	border-top: 1px solid var(--jotform-embed-border);
+}
+
+.jotform-embed-picker__content,
+.jotform-embed-picker__list-view {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-height: 0;
+}
+
+/*
+ * The search row and five whole form rows, kept while the list loads, filters
+ * or empties. Shorter windows shrink it.
+ */
+.jotform-embed-picker__content--list-height {
+	flex: 0 1 calc(40px + 16px + 5 * var(--jotform-embed-form-row-height) + 4 * var(--jotform-embed-form-list-gap));
+}
+
+.jotform-embed-picker__content > .jotform-embed-empty-state {
+	overflow-y: auto;
+}
+
+.jotform-embed-modal .jotform-embed-picker__status {
+	margin: 0;
+	color: #6f76a7;
+	font-size: 14px;
+	line-height: 20px;
+}
+
+.jotform-embed-modal .jotform-embed-picker__status:not(:empty) {
+	margin-bottom: 16px;
+}
+
+.jotform-embed-modal .jotform-embed-picker__status.is-error {
+	color: #c9000e;
+}
+
+.jotform-embed-modal .jotform-embed-picker__message {
+	margin: 0 0 16px;
+	color: #6f76a7;
+	font-size: 14px;
+	line-height: 21px;
+}
+
+.jotform-embed-picker__toolbar {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	align-items: stretch;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+/* The 1px border sits inside the design's 10px by 12px padding. */
+.jotform-embed-search {
+	display: flex;
+	flex: 1 1 240px;
+	align-items: center;
+	gap: 12px;
+	box-sizing: border-box;
+	min-width: 0;
+	height: 40px;
+	padding: 9px 11px;
+	border: 1px solid var(--jotform-embed-border);
+	border-radius: 4px;
+	background: #fff;
+	cursor: text;
+}
+
+.jotform-embed-search:focus-within {
+	border-color: #09f;
+}
+
+.jotform-embed-search__icon,
+.jotform-embed-search__icon svg {
+	display: block;
+	flex: none;
+	width: 20px;
+	height: 20px;
+}
+
+.jotform-embed-modal input.jotform-embed-search__input {
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--jotform-embed-navy);
+	font-family: var(--jotform-embed-font);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 20px;
+	letter-spacing: -0.006em;
+	outline: none;
+}
+
+/* WordPress admin draws its own focus ring around search inputs. */
+.jotform-embed-modal .jotform-embed-search input.jotform-embed-search__input:focus {
+	border: 0;
+	box-shadow: none;
+	outline: none;
+}
+
+.jotform-embed-modal input.jotform-embed-search__input::placeholder {
+	color: #979dc6;
+	opacity: 1;
+}
+
+.jotform-embed-form-list {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--jotform-embed-form-list-gap);
+	min-height: min(240px, 30vh);
+	margin: 0;
+	padding: 0;
+	overflow-x: hidden;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.jotform-embed-form-list__item {
+	flex: none;
+	margin: 0;
+}
+
+.jotform-embed-form-list__option {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: var(--jotform-embed-form-row-height);
+	margin: 0;
+	padding: 16px;
+	border: 1px solid var(--jotform-embed-border);
+	border-radius: 4px;
+	background: #fff;
+	color: inherit;
+	font-family: var(--jotform-embed-font);
+	text-align: left;
+	cursor: pointer;
+}
+
+@media (hover: hover) {
+
+	.jotform-embed-form-list__option:hover {
+		background: #f3f4fc;
+	}
+}
+
+.jotform-embed-form-list__option[aria-pressed="true"] {
+	border-color: #09f;
+	background: #e5f5ff;
+}
+
+.jotform-embed-form-list__option:focus-visible {
+	outline: 2px solid #09f;
+	outline-offset: -2px;
+}
+
+.jotform-embed-form-list__icon {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 32px;
+}
+
+.jotform-embed-form-list__text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.jotform-embed-form-list__title,
+.jotform-embed-form-list__details {
+	overflow: hidden;
+	line-height: 21px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.jotform-embed-form-list__title {
+	color: var(--jotform-embed-navy);
+	font-size: 17px;
+	font-weight: 500;
+}
+
+.jotform-embed-form-list__details {
+	color: #6f76a7;
+	font-size: 14px;
+	font-weight: 400;
+}
+
+.jotform-embed-form-list__placeholder {
+	display: flex;
+	flex: 1 0 auto;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	margin: 0;
+	padding: 16px;
+	color: #6f76a7;
+	font-size: 14px;
+	line-height: 21px;
+	text-align: center;
+}
+
+/* Lets an empty state shrink its illustration to the list's height. */
+.jotform-embed-form-list__placeholder--fill {
+	flex: 1 1 auto;
+	min-height: 0;
+}
+
+.jotform-embed-modal .jotform-embed-form-list__placeholder > p {
+	margin: 0;
+}
+
+.jotform-embed-form-list__tail {
+	display: flex;
+	flex: none;
+	justify-content: center;
+	margin: 0;
+	padding: 8px 0;
+}
+
+.jotform-embed-form-list__retry {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+}
+
+.jotform-embed-modal .jotform-embed-form-list__error {
+	margin: 0;
+	color: #c9000e;
+	font-size: 14px;
+	line-height: 21px;
+}
+
+.jotform-embed-spinner {
+	display: inline-flex;
+}
+
+.jotform-embed-spinner__ring {
+	box-sizing: border-box;
+	width: 32px;
+	height: 32px;
+	border: 3px solid var(--jotform-embed-border);
+	border-top-color: #0075e3;
+	border-radius: 50%;
+	animation: jotform-embed-spin 0.8s linear infinite;
+}
+
+.jotform-embed-spinner--small .jotform-embed-spinner__ring {
+	width: 24px;
+	height: 24px;
+	border-width: 2px;
+}
+
+@keyframes jotform-embed-spin {
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.jotform-embed-spinner__ring {
+		animation-duration: 2s;
+	}
+}
+
+.jotform-embed-visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.jotform-embed-picker__create {
+	display: flex;
+	flex: none;
+}
+
+.jotform-embed-picker__create:empty {
+	display: none;
+}
+
+.jotform-embed-modal a.jotform-embed-create-form {
+	display: inline-flex;
+	align-items: center;
+	align-self: flex-start;
+	justify-content: center;
+	gap: 8px;
+	box-sizing: border-box;
+	min-width: 96px;
+	height: 40px;
+	padding: 9px;
+	border: 1px solid #0075e3;
+	border-radius: 4px;
+	background: #fff;
+	color: #0075e3;
+	font-family: var(--jotform-embed-font);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 16px;
+	letter-spacing: -0.006em;
+	text-align: center;
+	text-decoration: none;
+	white-space: nowrap;
+	box-shadow: none;
+}
+
+.jotform-embed-picker__create a.jotform-embed-create-form {
+	align-self: stretch;
+}
+
+@media (hover: hover) {
+
+	.jotform-embed-modal a.jotform-embed-create-form:hover {
+		background: rgba(0, 117, 227, 0.06);
+		color: #0075e3;
+	}
+}
+
+.jotform-embed-modal a.jotform-embed-create-form:focus-visible {
+	outline: 2px solid #09f;
+	outline-offset: 2px;
+}
+
+.jotform-embed-create-form__icon,
+.jotform-embed-create-form__icon svg {
+	display: block;
+	flex: none;
+	width: 20px;
+	height: 20px;
+}
+
+.jotform-embed-button {
+	box-sizing: border-box;
+	min-height: 40px;
+	margin: 0;
+	padding: 11px 16px;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	font-family: var(--jotform-embed-font);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 16px;
+	letter-spacing: -0.006em;
+	text-align: center;
+	cursor: pointer;
+}
+
+.jotform-embed-modal__footer .jotform-embed-button {
+	min-width: 96px;
+}
+
+.jotform-embed-picker__content > .jotform-embed-button {
+	align-self: flex-start;
+}
+
+.jotform-embed-button--primary {
+	background: #0075e3;
+	color: #fff;
+}
+
+@media (hover: hover) {
+
+	.jotform-embed-button--primary:hover {
+		background: #0066c3;
+	}
+}
+
+.jotform-embed-button--continue {
+	background: #64b200;
+	color: #fff;
+}
+
+@media (hover: hover) {
+
+	.jotform-embed-button--continue:hover {
+		background: #579c00;
+	}
+}
+
+.jotform-embed-button--secondary {
+	border-color: var(--jotform-embed-border);
+	background: #fff;
+	color: #343c6a;
+}
+
+@media (hover: hover) {
+
+	.jotform-embed-button--secondary:hover {
+		background: #f3f4fc;
+	}
+}
+
+.jotform-embed-button:disabled {
+	opacity: 0.5;
+	cursor: default;
+	pointer-events: none;
+}
+
+.jotform-embed-button:focus-visible,
+.jotform-embed-modal__close:focus-visible {
+	outline: 2px solid #09f;
+	outline-offset: 2px;
+}
+
+@media (max-width: 782px) {
+
+	.jotform-embed-modal-backdrop {
+		--jotform-embed-modal-x: 24px;
+	}
+
+	.jotform-embed-modal__header {
+		padding-bottom: 20px;
+	}
+
+	.jotform-embed-modal__body {
+		padding-top: 24px;
+	}
+
+	.jotform-embed-modal__footer {
+		margin-top: 24px;
+	}
+}
+
+/* Phones in either orientation: compact sizes; the list fills the height. */
+@media (max-width: 600px), (max-height: 560px) {
+
+	.jotform-embed-modal-backdrop {
+		--jotform-embed-modal-x: 16px;
+		--jotform-embed-form-row-height: 64px;
+		--jotform-embed-form-list-gap: 12px;
+	}
+
+	.jotform-embed-modal__header {
+		gap: 12px;
+	}
+
+	.jotform-embed-modal__icon,
+	.jotform-embed-modal__icon svg {
+		width: 32px;
+		height: 32px;
+	}
+
+	.jotform-embed-modal .jotform-embed-modal__title {
+		font-size: 16px;
+		line-height: 22px;
+	}
+
+	.jotform-embed-modal .jotform-embed-modal__subtitle {
+		font-size: 13px;
+		line-height: 18px;
+	}
+
+	.jotform-embed-picker__content--list-height {
+		flex: 1 1 auto;
+	}
+
+	.jotform-embed-modal .jotform-embed-picker__status,
+	.jotform-embed-modal .jotform-embed-form-list__error {
+		font-size: 13px;
+		line-height: 18px;
+	}
+
+	.jotform-embed-modal .jotform-embed-picker__status:not(:empty) {
+		margin-bottom: 12px;
+	}
+
+	.jotform-embed-picker__toolbar {
+		gap: 8px;
+		margin-bottom: 12px;
+	}
+
+	/*
+	 * The large grow ratio leaves "Create form" its own width while both fit
+	 * on one row, and lets it fill the second row once the toolbar wraps.
+	 */
+	.jotform-embed-search {
+		flex: 999 1 160px;
+		gap: 8px;
+	}
+
+	.jotform-embed-picker__create {
+		flex: 1 0 auto;
+	}
+
+	/* Below 16px, iOS Safari zooms the page in when the input gets focus. */
+	.jotform-embed-modal input.jotform-embed-search__input {
+		font-size: 16px;
+	}
+
+	/* The zoom depends on the input's font size, not the placeholder's. */
+	.jotform-embed-modal input.jotform-embed-search__input::placeholder {
+		font-size: 14px;
+	}
+
+	.jotform-embed-modal a.jotform-embed-create-form {
+		padding: 9px 12px;
+	}
+
+	.jotform-embed-picker__create a.jotform-embed-create-form {
+		flex: 1;
+	}
+
+	.jotform-embed-form-list__option {
+		gap: 12px;
+		padding: 12px;
+		touch-action: manipulation;
+	}
+
+	.jotform-embed-form-list__icon {
+		width: 32px;
+		height: 28px;
+	}
+
+	.jotform-embed-form-list__icon svg {
+		width: 28px;
+		height: 28px;
+	}
+
+	.jotform-embed-form-list__title {
+		font-size: 15px;
+		line-height: 20px;
+	}
+
+	.jotform-embed-form-list__details {
+		font-size: 13px;
+		line-height: 18px;
+		white-space: normal;
+	}
+
+	.jotform-embed-form-list__placeholder {
+		padding: 12px;
+		font-size: 13px;
+		line-height: 18px;
+	}
+
+	.jotform-embed-modal__footer {
+		gap: 12px;
+		margin-top: 12px;
+		padding-top: 12px;
+	}
+}
+
+/* Landscape phones: the list keeps as much of the short window as possible. */
+@media (max-height: 560px) {
+
+	.jotform-embed-modal-backdrop {
+		padding: 8px;
+	}
+
+	.jotform-embed-modal {
+		padding-top: 12px;
+		padding-bottom: 12px;
+	}
+
+	.jotform-embed-modal__header {
+		padding-bottom: 12px;
+	}
+
+	/* Still announced: the dialog's aria-describedby points at it. */
+	.jotform-embed-modal .jotform-embed-modal__subtitle {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.jotform-embed-modal__body {
+		padding-top: 12px;
+	}
+}
+
+/* Phones: a full-screen sheet. Kept after the short-window rules to win. */
+@media (max-width: 600px) {
+
+	.jotform-embed-modal-backdrop {
+		padding: 0;
+	}
+
+	.jotform-embed-modal {
+		width: 100%;
+		height: 100%;
+		max-height: none;
+		padding-top: 16px;
+		padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	.jotform-embed-modal__header {
+		padding-bottom: 16px;
+	}
+
+	.jotform-embed-modal__body {
+		padding-top: 16px;
+	}
+
+	.jotform-embed-modal__footer .jotform-embed-button {
+		flex: 1;
+	}
+}

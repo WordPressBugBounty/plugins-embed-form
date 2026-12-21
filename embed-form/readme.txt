@@ -4,7 +4,7 @@ Tags:               forms, online contact form, custom form, wordpress form plug
 Requires at least:  5.3
 Requires PHP:       7.4
 Tested up to:       7.2
-Stable tag:         1.4.4
+Stable tag:         1.4.5
 License:            GNU General Public License v3
 License URI:        http://www.gnu.org/licenses/gpl.html
 
@@ -159,6 +159,11 @@ If you have any additional questions or concerns regarding Jotform, please refer
 8. Use Jotform Inbox to check your form responses.
 
 == Changelog ==
+
+= 1.4.5 =
+* Add Gutenberg support with a Jotform block featuring a live preview, sizing, transparent background and WordPress theme styles.
+* Support Jotform Enterprise login and embedding forms from Enterprise accounts.
+* Search and select forms in a shared, mobile-friendly picker for the block and Classic editors.
 
 = 1.4.4 =
 * Signup issue resolved

@@ -7,11 +7,14 @@ if (!defined('ABSPATH')) {
 
 /**
  * Form picker button for the Classic Editor (TinyMCE).
+ *
+ * The button opens the plugin's form picker, which lists the connected account's forms through jotform/v1/forms. When
+ * the site isn't connected, it opens the Jotform sign-in window for admins instead.
  */
 class Jotform_Embed_Classic_Editor {
 
     const TINYMCE_PLUGIN = 'JotFormWPEmbed';
-    const PICKER_SCRIPT_HANDLE = 'jotform-wp-embed-fp-wrapper';
+    const FORM_PICKER_HANDLE = Jotform_Embed_Form_Picker::HANDLE;
 
     public static function register() {
         add_action('init', array(__CLASS__, 'addButton'));
@@ -25,19 +28,19 @@ class Jotform_Embed_Classic_Editor {
     }
 
     public static function registerFormPicker($buttons) {
-        wp_enqueue_script(
-            self::PICKER_SCRIPT_HANDLE,
-            plugins_url('jotform-wp-embed-fp-wrapper.js', JOTFORM_EMBED_FILE),
-            array('jquery'),
-            JOTFORM_EMBED_VERSION,
-            true
-        );
+        Jotform_Embed_Form_Picker::enqueue();
         array_push($buttons, '|', self::TINYMCE_PLUGIN);
         return $buttons;
     }
 
     public static function addTinyMCEPlugin($pluginArray) {
-        $pluginArray[self::TINYMCE_PLUGIN] = plugins_url('jotform-wp-embed.js', JOTFORM_EMBED_FILE);
+        // TinyMCE appends the WordPress version; also vary the URL when our button code changes.
+        $pluginArray[self::TINYMCE_PLUGIN] = add_query_arg(
+            'ver',
+            md5_file(JOTFORM_EMBED_PATH . 'jotform-wp-embed.js'),
+            plugins_url('jotform-wp-embed.js', JOTFORM_EMBED_FILE)
+        );
         return $pluginArray;
     }
+
 }
